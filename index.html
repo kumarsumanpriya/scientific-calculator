@@ -1,80 +1,137 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scientific Calculator</title>
+
+    <title>Neon Scientific Calculator</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div class="calculator">
+    <!-- Background Effects -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
 
-    <div class="header">
-        <div>
-            <h2>SCIENTIFIC</h2>
-            <p>Advanced Calculator</p>
-        </div>
-        <button class="mode" onclick="toggleMode()" id="mode">DEG</button>
-    </div>
+    <main class="calculator">
 
-    <div class="display">
-        <div id="expression"></div>
-        <input type="text" id="result" value="0" readonly>
-    </div>
+        <!-- Header -->
+        <header class="header">
 
-    <div class="buttons">
+            <div class="brand">
+                <div class="brand-icon">∑</div>
 
-        <button class="special" onclick="clearDisplay()">AC</button>
-        <button class="special" onclick="deleteLast()">DEL</button>
-        <button class="special" onclick="append('%')">%</button>
-        <button class="operator" onclick="append('/')">÷</button>
+                <div>
+                    <h2>NEON CALC</h2>
+                    <p>SCIENTIFIC CALCULATOR</p>
+                </div>
+            </div>
 
-        <button class="scientific" onclick="append('sin(')">sin</button>
-        <button class="scientific" onclick="append('cos(')">cos</button>
-        <button class="scientific" onclick="append('tan(')">tan</button>
-        <button class="operator" onclick="append('*')">×</button>
+            <button class="mode" onclick="toggleMode()" id="mode">
+                DEG
+            </button>
 
-        <button class="scientific" onclick="append('log(')">log</button>
-        <button class="scientific" onclick="append('ln(')">ln</button>
-        <button class="scientific" onclick="append('sqrt(')">√</button>
-        <button class="operator" onclick="append('-')">−</button>
+        </header>
 
-        <button class="scientific" onclick="append('^2')">x²</button>
-        <button class="scientific" onclick="append('^')">xʸ</button>
-        <button class="scientific" onclick="append('!')">x!</button>
-        <button class="operator" onclick="append('+')">+</button>
+        <!-- Display -->
+        <section class="display">
 
-        <button class="scientific" onclick="append('(')">(</button>
-        <button class="scientific" onclick="append(')')">)</button>
-        <button class="scientific" onclick="append('pi')">π</button>
-        <button class="scientific" onclick="append('e')">e</button>
+            <div class="display-label">
+                <span>INPUT</span>
+                <span class="status-indicator">● ONLINE</span>
+            </div>
 
-        <button onclick="append('7')">7</button>
-        <button onclick="append('8')">8</button>
-        <button onclick="append('9')">9</button>
-        <button onclick="append('.')">.</button>
+            <div id="expression"></div>
 
-        <button onclick="append('4')">4</button>
-        <button onclick="append('5')">5</button>
-        <button onclick="append('6')">6</button>
-        <button onclick="append('0')">0</button>
+            <input
+                type="text"
+                id="result"
+                value="0"
+                readonly
+                aria-label="Calculator result"
+            >
 
-        <button onclick="append('1')">1</button>
-        <button onclick="append('2')">2</button>
-        <button onclick="append('3')">3</button>
-        <button class="equal" onclick="calculate()">=</button>
+        </section>
 
-    </div>
+        <!-- Buttons -->
+        <section class="buttons">
 
-    <div class="footer">
-        Designed with ♥ | Scientific Calculator
-    </div>
+            <!-- Row 1 -->
+            <button class="special" onclick="clearDisplay()">AC</button>
+            <button class="special" onclick="deleteLast()">DEL</button>
+            <button class="special" onclick="append('%')">%</button>
+            <button class="operator" onclick="append('/')">÷</button>
 
-</div>
+            <!-- Row 2 -->
+            <button class="scientific" onclick="append('sin(')">sin</button>
+            <button class="scientific" onclick="append('cos(')">cos</button>
+            <button class="scientific" onclick="append('tan(')">tan</button>
+            <button class="operator" onclick="append('*')">×</button>
 
-<script src="script.js"></script>
+            <!-- Row 3 -->
+            <button class="scientific" onclick="append('log(')">log</button>
+            <button class="scientific" onclick="append('ln(')">ln</button>
+            <button class="scientific" onclick="append('sqrt(')">√</button>
+            <button class="operator" onclick="append('-')">−</button>
+
+            <!-- Row 4 -->
+            <button class="scientific" onclick="append('^2')">x²</button>
+            <button class="scientific" onclick="append('^')">xʸ</button>
+            <button class="scientific" onclick="append('!')">x!</button>
+            <button class="operator" onclick="append('+')">+</button>
+
+            <!-- Row 5 -->
+            <button class="scientific" onclick="append('(')">(</button>
+            <button class="scientific" onclick="append(')')">)</button>
+            <button class="scientific" onclick="append('pi')">π</button>
+            <button class="scientific" onclick="append('e')">e</button>
+
+            <!-- Row 6 -->
+            <button class="number" onclick="append('7')">7</button>
+            <button class="number" onclick="append('8')">8</button>
+            <button class="number" onclick="append('9')">9</button>
+            <button class="number" onclick="append('.')">.</button>
+
+            <!-- Row 7 -->
+            <button class="number" onclick="append('4')">4</button>
+            <button class="number" onclick="append('5')">5</button>
+            <button class="number" onclick="append('6')">6</button>
+            <button class="number" onclick="append('0')">0</button>
+
+            <!-- Row 8 -->
+            <button class="number" onclick="append('1')">1</button>
+            <button class="number" onclick="append('2')">2</button>
+            <button class="number" onclick="append('3')">3</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <div class="footer-line"></div>
+
+            <p>
+                <span class="heart">♥</span>
+                ENGINEERED FOR PRECISION
+            </p>
+
+            <span class="version">NEON EDITION • V1.0</span>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
+```

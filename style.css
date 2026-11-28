@@ -1,3 +1,7 @@
+/* ==============================
+   GLOBAL RESET
+============================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -10,64 +14,128 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #101629, #25234b, #111827);
+    background:
+        radial-gradient(circle at 15% 20%, #312e81 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #581c87 0%, transparent 35%),
+        linear-gradient(135deg, #080d1c, #151b35, #090d1a);
     padding: 20px;
+    overflow-x: hidden;
 }
+
+/* ==============================
+   CALCULATOR MAIN CONTAINER
+============================== */
 
 .calculator {
     width: 390px;
-    padding: 25px;
-    border-radius: 25px;
-    background: rgba(255,255,255,0.07);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.15);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    padding: 28px;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.13),
+        rgba(255,255,255,0.035)
+    );
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.6),
+        inset 0 1px 1px rgba(255,255,255,0.15);
+
+    position: relative;
+    overflow: hidden;
+
+    transition: 0.4s ease;
 }
+
+.calculator:hover {
+    box-shadow:
+        0 30px 90px rgba(99,102,241,0.2),
+        inset 0 1px 1px rgba(255,255,255,0.2);
+}
+
+/* ==============================
+   HEADER
+============================== */
 
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
     color: white;
 }
 
 .header h2 {
     letter-spacing: 3px;
-    font-size: 21px;
-    color: #8b9cff;
+    font-size: 23px;
+
+    background: linear-gradient(
+        90deg,
+        #a5b4fc,
+        #c084fc,
+        #67e8f9
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .header p {
-    font-size: 12px;
-    color: #aaa;
-    margin-top: 5px;
+    font-size: 11px;
+    color: #a5b4fc;
+    margin-top: 6px;
+    letter-spacing: 2px;
 }
 
 .mode {
-    background: #6c63ff;
+    background: linear-gradient(135deg, #6366f1, #9333ea);
     color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 11px 19px;
+    border-radius: 12px;
     cursor: pointer;
     font-weight: bold;
+
+    box-shadow: 0 5px 20px rgba(99,102,241,0.35);
+
+    transition: 0.3s;
 }
 
+.mode:hover {
+    transform: scale(1.07);
+    box-shadow: 0 5px 25px rgba(147,51,234,0.6);
+}
+
+/* ==============================
+   DISPLAY
+============================== */
+
 .display {
-    background: rgba(0,0,0,0.3);
-    border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 20px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 22px;
     text-align: right;
-    min-height: 110px;
+    min-height: 120px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        inset 0 5px 20px rgba(0,0,0,0.3),
+        0 5px 20px rgba(0,0,0,0.15);
 }
 
 #expression {
-    color: #999;
-    font-size: 16px;
-    min-height: 25px;
+    color: #a5b4fc;
+    font-size: 15px;
+    min-height: 27px;
     overflow-wrap: anywhere;
+    letter-spacing: 1px;
 }
 
 #result {
@@ -75,84 +143,214 @@ body {
     background: transparent;
     border: none;
     outline: none;
-    color: white;
-    font-size: 34px;
+    color: #ffffff;
+    font-size: 36px;
     text-align: right;
     font-weight: bold;
+
+    text-shadow: 0 0 15px rgba(129,140,248,0.4);
 }
+
+/* ==============================
+   BUTTON GRID
+============================== */
 
 .buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    gap: 11px;
 }
 
 button {
-    height: 55px;
-    border: none;
-    border-radius: 12px;
-    background: #252d46;
-    color: white;
+    height: 57px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #28334f,
+        #1c253d
+    );
+
+    color: #f1f5f9;
     font-size: 17px;
+    font-weight: 500;
+
     cursor: pointer;
-    transition: 0.2s;
+
+    box-shadow:
+        0 5px 12px rgba(0,0,0,0.2),
+        inset 0 1px 1px rgba(255,255,255,0.06);
+
+    transition: all 0.25s ease;
 }
 
 button:hover {
-    background: #414d70;
-    transform: translateY(-3px);
+    background: linear-gradient(
+        135deg,
+        #414d70,
+        #5148b9
+    );
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 8px 20px rgba(99,102,241,0.3);
 }
 
 button:active {
-    transform: scale(0.95);
+    transform: scale(0.93);
 }
 
+/* ==============================
+   SPECIAL BUTTONS
+============================== */
+
 .special {
-    background: #9c3e68;
+    background: linear-gradient(135deg, #be356b, #8e285c);
+    color: #fff;
 }
 
 .special:hover {
-    background: #c14c80;
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    box-shadow: 0 5px 20px rgba(236,72,153,0.35);
 }
+
+/* ==============================
+   SCIENTIFIC BUTTONS
+============================== */
 
 .scientific {
-    background: #303c60;
-    color: #9eb4ff;
+    background: linear-gradient(135deg, #26385f, #1c2b49);
+    color: #a5c5ff;
+    border: 1px solid rgba(129,140,248,0.12);
 }
 
+.scientific:hover {
+    background: linear-gradient(135deg, #354f85, #5148b9);
+    color: white;
+}
+
+/* ==============================
+   OPERATORS
+============================== */
+
 .operator {
-    background: #5148b9;
-    font-size: 22px;
+    background: linear-gradient(135deg, #6255dc, #4435a5);
+    color: white;
+    font-size: 23px;
+
+    box-shadow: 0 5px 15px rgba(99,102,241,0.2);
 }
 
 .operator:hover {
-    background: #7166e8;
+    background: linear-gradient(135deg, #8176ff, #6558ed);
 }
 
+/* ==============================
+   EQUAL BUTTON
+============================== */
+
 .equal {
-    background: linear-gradient(135deg, #6558ed, #a14dcb);
-    font-size: 25px;
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #9333ea,
+        #c026d3
+    );
+
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+
+    box-shadow:
+        0 5px 20px rgba(147,51,234,0.35);
 }
 
 .equal:hover {
-    background: linear-gradient(135deg, #8176ff, #c06aeb);
+    background: linear-gradient(
+        135deg,
+        #818cf8,
+        #a855f7,
+        #e879f9
+    );
+
+    box-shadow:
+        0 8px 25px rgba(192,38,211,0.5);
 }
+
+/* ==============================
+   FOOTER
+============================== */
 
 .footer {
     text-align: center;
-    color: #777;
+    color: #8993b5;
     font-size: 11px;
-    margin-top: 22px;
+    margin-top: 25px;
+    letter-spacing: 1.5px;
 }
 
+.footer:hover {
+    color: #c4b5fd;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
 @media(max-width: 420px) {
+
     .calculator {
         width: 100%;
-        padding: 16px;
+        padding: 18px;
+        border-radius: 23px;
+    }
+
+    .header h2 {
+        font-size: 20px;
     }
 
     button {
-        height: 49px;
+        height: 50px;
         font-size: 15px;
+        border-radius: 12px;
     }
+
+    #result {
+        font-size: 30px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+}
+
+/* ==============================
+   SMOOTH ANIMATION
+============================== */
+
+@keyframes calculatorEntry {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.calculator {
+    animation: calculatorEntry 0.7s ease-out;
+}
+
+/* ==============================
+   TEXT SELECTION
+============================== */
+
+::selection {
+    background: #8b5cf6;
+    color: white;
 }
